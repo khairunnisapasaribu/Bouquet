@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pembelian Bouquet</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+  <style>
+    *{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif}
+    body{background:linear-gradient(135deg,#ffe6f0,#fff);padding:20px}
+
+    .container{
+      max-width:900px;margin:auto;background:#fff;
+      padding:25px;border-radius:20px;
+      box-shadow:0 10px 30px rgba(0,0,0,.15)
+    }
+
+    h2{text-align:center;color:#e94f8a;margin-bottom:20px}
+
+    .nav-btn{
+      display:flex;justify-content:space-between;margin-bottom:15px
+    }
+
+    .nav-btn button{
+      border:none;padding:10px 16px;border-radius:12px;cursor:pointer;font-weight:600
+    }
+
+    .back{background:#eee}
+    .cancel{background:#ff4d6d;color:white}
+
+    .form{display:grid;gap:20px}
+    .row{display:grid;gap:6px}
+
+    label{font-weight:600;color:#555}
+    input,select,textarea{
+      width:100%;padding:12px;border-radius:10px;border:1px solid #ccc
+    }
+
+    .summary{
+      background:#fff5fa;padding:15px;border-radius:15px;font-size:14px
+    }
+
+    .total{
+      font-size:18px;font-weight:700;color:#e94f8a;margin-top:10px
+    }
+
+    .btn{
+      width:100%;padding:14px;border:none;
+      background:#e94f8a;color:#fff;
+      border-radius:30px;font-size:16px;cursor:pointer
+    }
+
+    .btn:hover{background:#d43f78}
+
+    .modal{
+      display:none;position:fixed;inset:0;
+      background:rgba(0,0,0,.5);
+      align-items:center;justify-content:center
+    }
+
+    .modal-box{
+      background:#fff;padding:30px;border-radius:18px;text-align:center
+    }
+
+    @media(min-width:768px){
+      .form{grid-template-columns:1fr 1fr}
+      .full{grid-column:1/3}
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <h2>Form Pemesanan Bouquet</h2>
+
+  <div class="nav-btn">
+    <button class="back" onclick="goHome()">← Kembali ke Home</button>
+    <button class="cancel" onclick="resetForm()">Batalkan Pesanan</button>
+  </div>
+
+  <div class="form">
+    <div class="row">
+      <label>Nama Pemesan</label>
+      <input type="text" id="nama">
+    </div>
+
+    <div class="row">
+      <label>No. WhatsApp</label>
+      <input type="number" id="wa">
+    </div>
+
+    <div class="row">
+      <label>Pilih Bouquet</label>
+      <select id="bouquet" onchange="updateTotal()">
+        <option value="150000">Pink Rose – Rp 150.000</option>
+        <option value="180000">White Lily – Rp 180.000</option>
+        <option value="130000">Sunflower Joy – Rp 130.000</option>
+        <option value="200000">Red Love – Rp 200.000</option>
+        <option value="160000">Tulip Elegance – Rp 160.000</option>
+        <option value="120000">Daisy Fresh – Rp 120.000</option>
+        <option value="170000">Lavender Calm – Rp 170.000</option>
+        <option value="220000">Peony Luxury – Rp 220.000</option>
+        <option value="140000">Baby Breath – Rp 140.000</option>
+        <option value="250000">Orchid Royal – Rp 250.000</option>
+        <option value="155000">Carnation Soft – Rp 155.000</option>
+        <option value="190000">Mix Flower Story – Rp 190.000</option>
+      </select>
+    </div>
+
+    <div class="row">
+      <label>Jumlah</label>
+      <input type="number" id="qty" value="1" min="1" onchange="updateTotal()">
+    </div>
+
+    <div class="row full">
+      <label>Catatan (opsional)</label>
+      <textarea id="note" placeholder="Contoh: warna pastel, kartu ucapan ulang tahun"></textarea>
+    </div>
+
+    <div class="row full">
+      <label>Alamat Pengiriman</label>
+      <textarea id="alamat"></textarea>
+    </div>
+
+    <div class="summary full">
+      <p>🌸 Gratis kartu ucapan & bisa request warna bouquet.</p>
+      <div class="total">Total: <span id="totalPrice">Rp 150.000</span></div>
+    </div>
+
+    <button class="btn full" onclick="order()">Pesan Sekarang</button>
+  </div>
+</div>
+
+<div class="modal" id="modal">
+  <div class="modal-box">
+    <h3>🌸 Pesanan Berhasil!</h3>
+    <p>Terima kasih telah memesan bouquet kami.</p>
+    <button class="btn" onclick="goHome()">Kembali ke Home</button>
+  </div>
+</div>
+
+<script>
+  function updateTotal(){
+    const price = parseInt(document.getElementById('bouquet').value);
+    const qty = parseInt(document.getElementById('qty').value);
+    const total = price * qty;
+    document.getElementById('totalPrice').innerText = 'Rp ' + total.toLocaleString('id-ID');
+  }
+
+  function order(){
+    const nama=document.getElementById('nama').value;
+    const wa=document.getElementById('wa').value;
+    const alamat=document.getElementById('alamat').value;
+    if(!nama||!wa||!alamat){
+      alert('Lengkapi data terlebih dahulu');return;
+    }
+    document.getElementById('modal').style.display='flex';
+  }
+
+  function resetForm(){
+    if(confirm('Yakin ingin membatalkan pesanan?')){
+      document.querySelectorAll('input, textarea').forEach(el=>el.value='');
+      document.getElementById('qty').value=1;
+      updateTotal();
+    }
+  }
+
+  function goHome(){window.location='index.html'}
+
+  updateTotal();
+</script>
+
+</body>
+</html>
